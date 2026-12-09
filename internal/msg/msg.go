@@ -95,6 +95,7 @@ const (
 	ErrDownloadStale         Code = "@yovoice.error.downloadStale"
 	ErrDownloadChecksum      Code = "@yovoice.error.downloadChecksum"
 	ErrDownloadOversized     Code = "@yovoice.error.downloadOversized"
+	ErrDownloadNetwork       Code = "@yovoice.error.downloadNetwork" // 连不上下载源（连接被拒、域名解析失败等），host 是域名，detail 是底层错误
 	ErrGenerateFailed        Code = "@yovoice.error.generateFailed"
 	ErrParamsOutOfRange      Code = "@yovoice.error.paramsOutOfRange"
 	ErrStateSaveFailed       Code = "@yovoice.error.stateSaveFailed"
@@ -221,7 +222,8 @@ const (
 	ErrAIResponse        Code = "@yovoice.error.aiResponse"
 	ErrAIModelsPath      Code = "@yovoice.error.aiModelsPath"
 	ErrAIResultInvalid   Code = "@yovoice.error.aiResultInvalid"
-	ErrAITimeout         Code = "@yovoice.error.aiTimeout"
+	// ErrAITimeout 已不再产生（AI 请求不设超时），保留给旧版本写入历史对话的失败消息显示文案。
+	ErrAITimeout Code = "@yovoice.error.aiTimeout"
 	// 内置助手（ocho 运行时）缺失：安装包未随附且未通过 YOVOICE_OCHO_PATH 指定。
 	ErrAssistantMissing Code = "@yovoice.error.assistantMissing"
 	// 当前 AI 服务无法供内置助手使用（如经 Codex CLI 的 ChatGPT 订阅）。
@@ -299,7 +301,7 @@ func All() []Code {
 		ActivityCompleted, ActivityCancelled, ActivityPaused, ActivityFailed, ActivityInterrupted, ActivityRelocate, ActivityPlanMelody, ActivityTranscribe, ActivitySeparateVocals, ActivityAlignLyrics, ActivityRecognize, ActivityTranscribeSpeech, ActivityAlignText, ActivitySeparateStems, ActivityTranscribeMIDI, ActivityResing, ActivityReplay,
 		ErrBusy, ErrProxyURL, ErrModelDirAbsolute, ErrModelDirSpace,
 		ErrDownloadHTTP, ErrDownloadRange, ErrDownloadSize, ErrDownloadIncomplete,
-		ErrDownloadStale, ErrDownloadChecksum, ErrDownloadOversized,
+		ErrDownloadStale, ErrDownloadChecksum, ErrDownloadOversized, ErrDownloadNetwork,
 		ErrGenerateFailed, ErrParamsOutOfRange, ErrStateSaveFailed, ErrStateCorrupt,
 		ErrAudioPathInvalid, ErrAudioPathSymlink, ErrAudioMissing, ErrAudioKindInvalid, ErrAudioIDInvalid,
 		ErrAudioTooLarge, ErrAudioDuration, ErrAudioFormat, ErrAudioDecode, ErrAudioEncode, ErrAudioConverterMissing,

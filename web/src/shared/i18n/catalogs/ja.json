@@ -449,6 +449,9 @@
   "@yovoice.error.downloadIncomplete": {
     "defaultMessage": "ダウンロードが完了していません。再開できます。"
   },
+  "@yovoice.error.downloadNetwork": {
+    "defaultMessage": "{host} に接続できません：{detail}。ネットワーク、プロキシ、hosts の設定を確認してから再試行してください。"
+  },
   "@yovoice.error.downloadOversized": {
     "defaultMessage": "ダウンロードしたファイルが宣言されたサイズを超えています。"
   },
@@ -2364,7 +2367,7 @@
     "defaultMessage": "作品を開く"
   },
   "@yovoice.error.aiTimeout": {
-    "defaultMessage": "AI サービスが {seconds} 秒以内に完了しませんでした。設定 › AI サービス で AI リクエストのタイムアウトを延ばすか、より速いモデルを選んでください。"
+    "defaultMessage": "AI サービスが {seconds} 秒以内に完了しませんでした。"
   },
   "@yovoice.music.lyricsMode": {
     "defaultMessage": "歌詞モード"
@@ -3451,6 +3454,9 @@
   },
   "@yovoice.feedback.serviceCrashed": {
     "defaultMessage": "yovoice は前回正常に終了しませんでした。"
+  },
+  "@yovoice.feedback.serviceEnded": {
+    "defaultMessage": "yovoice は前回正常に終了せず、クラッシュの記録もありません。強制終了、再起動、または電源断の可能性が高いです。"
   },
   "@yovoice.feedback.engineCrashed": {
     "defaultMessage": "推論エンジンが予期せず終了しました。"
