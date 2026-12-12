@@ -4106,6 +4106,9 @@
   "@yovoice.settings.featureMusicHint": {
     "defaultMessage": "Músicas, instrumentais e arranjos."
   },
+  "@yovoice.settings.featureCommunityHint": {
+    "defaultMessage": "Explore, ouça e reutilize músicas compartilhadas pela comunidade. Compartilhar suas obras não é afetado."
+  },
   "@yovoice.settings.featureTranscribeHint": {
     "defaultMessage": "Transforme áudio ou vídeo em texto e legendas."
   },
@@ -4310,6 +4313,9 @@
   "@yovoice.settings.modelDesc.audio8": {
     "defaultMessage": "11 idiomas · Voz padrão e clonagem · 44,1 kHz"
   },
+  "@yovoice.settings.modelDesc.fish": {
+    "defaultMessage": "80+ idiomas · indicações de interpretação entre colchetes · Voz padrão e clonagem · 44,1 kHz · 12 GB+ de VRAM recomendados. A licença do modelo permite apenas pesquisa e uso não comercial."
+  },
   "@yovoice.settings.modelDesc.cosyvoice": {
     "defaultMessage": "Multilíngue e dialetos · Clonagem de voz e instruções · 24 kHz"
   },
@@ -4342,6 +4348,9 @@
   },
   "@yovoice.drama.referenceTextHelp": {
     "defaultMessage": "A clonagem exige a transcrição exata do áudio de referência."
+  },
+  "@yovoice.fish.directionsHelp": {
+    "defaultMessage": "Escreva indicações entre colchetes no texto, como [whispering], [laughing] ou [warm and happy]; qualquer redação funciona."
   },
   "@yovoice.error.xttsReferenceDuration": {
     "defaultMessage": "O XTTS v2 exige 6–30 segundos de áudio de referência."
@@ -5121,10 +5130,7 @@
     "defaultMessage": "São enviados o áudio, a letra e as configurações de geração desta versão, mas não as vozes de referência. A música fica pública após a revisão."
   },
   "@yovoice.community.lyricsUnaligned": {
-    "defaultMessage": "A letra ainda não está sincronizada, então não aparecerá na página da comunidade. Você pode sincronizá-la antes na página de reprodução."
-  },
-  "@yovoice.community.skipLyrics": {
-    "defaultMessage": "Compartilhar sem letra"
+    "defaultMessage": "Músicas com letra só podem ser compartilhadas depois que a letra for sincronizada. Sincronize-a na página de reprodução, automaticamente ou linha por linha."
   },
   "@yovoice.community.terms": {
     "defaultMessage": "Tenho o direito de compartilhar esta música e aceito os termos da comunidade"
@@ -6499,5 +6505,41 @@
   },
   "@yovoice.communityMusic.readoutCat": {
     "defaultMessage": "cat."
+  },
+  "@yovoice.settings.modelDesc.aceMusic": {
+    "defaultMessage": "Músicas a partir de estilo e letra; sem letra sai instrumental · até 10 min · 48 kHz estéreo · Licença comunitária ACE Music, cite ACE Music ao usar"
+  },
+  "@yovoice.settings.modelDesc.minimaxMusic3": {
+    "defaultMessage": "Músicas cantadas a partir de estilo e letra; letra obrigatória, sem instrumental · Licença comunitária MiniMax-Music3, informe que é IA ao publicar"
+  },
+  "@yovoice.settings.modelDesc.yue2RsFtw": {
+    "defaultMessage": "YuE2 ampliado para 4,6B: músicas completas a partir de letra e estilo, com partitura antes · pacotes de estilo do YuE2-3B não servem · CC BY-NC-SA 4.0, só uso não comercial"
+  },
+  "@yovoice.settings.modelDesc.mossSfx": {
+    "defaultMessage": "Efeitos sonoros a partir de descrições em chinês ou inglês · até 30 s · 48 kHz · Apache-2.0"
+  },
+  "@yovoice.options.duration_seconds": {
+    "defaultMessage": "Duração (segundos)"
+  },
+  "@yovoice.options.ar_guidance_scale": {
+    "defaultMessage": "Intensidade da orientação melódica"
+  },
+  "@yovoice.options.num_steps": {
+    "defaultMessage": "Passos de inferência"
+  },
+  "@yovoice.options.sampler_mode": {
+    "defaultMessage": "Amostrador"
+  },
+  "@yovoice.options.loop_depth": {
+    "defaultMessage": "Profundidade do loop (maior: mais fino e mais lento)"
+  },
+  "@yovoice.options.lyrics_guidance_scale": {
+    "defaultMessage": "Intensidade da orientação da letra"
+  },
+  "@yovoice.options.value.ab3": {
+    "defaultMessage": "AB3 (padrão)"
+  },
+  "@yovoice.options.value.euler": {
+    "defaultMessage": "Euler"
   }
 }
