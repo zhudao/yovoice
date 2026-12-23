@@ -27,13 +27,15 @@
   .content-frame { height: 100%; min-height: 0; }
   .settings-page,.library-page { flex: 1; padding: var(--spacing-5) var(--spacing-10) var(--spacing-10); width: 100%; max-width: calc(var(--spacing-10) * 24); margin-inline: auto; overflow: hidden; min-height: 0; }
   .library-page > .library-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .settings-page h1,.library-page h1 { font-size: var(--font-size-2xl); }
+  .settings-page h1,.library-page h1 { font-family: var(--app-title-family); font-size: var(--font-size-4xl); font-weight: var(--font-weight-semibold); line-height: 1.2; letter-spacing: 0; }
   .workbench .lucide:not(.voice-mark) { stroke-width: 1.6; }
   .settings-page > *,.library-page > * { flex-shrink: 0; }
   /* 资源页：整页滚动，试听播放器贴在底部；名称过长时截断，状态与辅助文字用次要色。 */
   /* 资源页在设置里占满剩余高度：工具栏固定，只有表格区域滚动，表头吸顶。 */
   .settings-page > .assets-page, .settings-page > .log-panel { overflow: hidden; scrollbar-gutter: auto; padding-block-end: var(--spacing-5); }
-  .settings-page > [role="tabpanel"] { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline-end: calc(-1 * var(--spacing-4)); padding-inline-end: var(--spacing-4); scrollbar-gutter: stable; }
+  /* 向右伸出一个 spacing-4 放滚动条，内容右边缘与标签栏对齐。Windows 的滚动条占位约 10px，内边距相应减小。 */
+  .settings-page > [role="tabpanel"] { flex: 1; width: calc(100% + var(--spacing-4)); min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline-end: calc(-1 * var(--spacing-4)); padding-inline-end: var(--spacing-4); scrollbar-gutter: stable; }
+  :root[data-os="windows"] .settings-page > [role="tabpanel"] { padding-inline-end: var(--spacing-1-5); }
   .settings-page > [role="tabpanel"] > * { flex-shrink: 0; }
   .settings-page header { display: flex; align-items: center; height: var(--spacing-10); padding-block: 0; }
   @media (max-width: 900px) {
