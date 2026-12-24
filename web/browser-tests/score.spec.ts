@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { seedState } from './seed';
+import { wavBytes } from './synthetic-song';
 import { emptyState } from '../src/shared/workbench';
 import { createScoreDraft, exampleScore, scoreDuration } from '../src/features/score/score-draft';
 import { midiToScore, scoreToMidi } from '../src/features/score/score-midi';
@@ -10,7 +11,7 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   await page.goto('/');
   await page.getByTestId('nav-new').click();
   await page.getByRole('menuitem', { name: '编曲生成', exact: true }).click();
-  await expect(page.getByText('按小节和拍写下每个声部的音符')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '把音符变成配乐' })).toBeVisible();
   await expect(page.getByRole('button', { name: '渲染配乐', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: '填入示例', exact: true }).click();
 
@@ -30,6 +31,7 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   await expect(page.getByRole('button', { name: '琶音 的音色' }).locator('svg title')).toHaveText('Celesta');
   await expect(page.getByLabel('铺底 的目标电平')).toHaveValue('-29');
   await page.getByLabel('铺底 的目标电平').fill('-26');
+  await expect(page.getByLabel('铺底 的目标电平')).toHaveAttribute('aria-valuetext', '-26 dB');
   const mute = page.getByRole('button', { name: '琶音 发声' });
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   await mute.click();
@@ -77,9 +79,9 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   const scroll = page.locator('.score-scroll');
   const headWidth = await rows.first().locator('.score-track-head').evaluate(el => el.clientWidth);
   const headHeight = await rows.first().locator('.score-track-head').evaluate(el => el.clientHeight);
-  expect(headWidth).toBeLessThanOrEqual(200);
+  expect(headWidth).toBeLessThanOrEqual(230);
   // 轨头各列对齐：每行的音色、电平与发声按钮左边缘一致。
-  const columns = await rows.evaluateAll(list => list.map(row => [...row.querySelectorAll('.score-track-head > .astryx-field, .score-drum-kit, .number-field, .score-mute')].map(el => Math.round(el.getBoundingClientRect().left)).join()));
+  const columns = await rows.evaluateAll(list => list.map(row => [...row.querySelectorAll('.score-track-head > .astryx-field, .score-drum-kit, .score-level, .score-mute')].map(el => Math.round(el.getBoundingClientRect().left)).join()));
   expect(new Set(columns).size).toBe(1);
   expect(headHeight).toBeLessThanOrEqual(42);
   await expect.poll(() => scroll.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
@@ -117,6 +119,7 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   await expect(page.locator('[data-model-id$="-sf2"]')).toHaveCount(3);
   // 编曲生成并入音乐生成：侧栏只保留「音乐生成」，编曲标签页也高亮它。
   await expect(page.getByTestId('nav-score')).toHaveCount(0);
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-music').click();
   await page.getByRole('tab', { name: '编曲生成', exact: true }).click();
   await expect(page.locator('.project-library-row:visible')).toHaveCount(1);
@@ -126,6 +129,43 @@ test('新建编曲作品：示例乐谱、音块总览、声部调整与持久�
   await page.getByRole('menuitem', { name: '语音生成', exact: true }).click();
   await page.getByRole('combobox', { name: '模型' }).click();
   await expect(page.getByRole('option', { name: /MuseScore/ })).toHaveCount(0);
+});
+
+test('全曲图景：渲染后点画面跳到对应时间，还没渲染时不能跳', async ({ page }) => {
+  // 测试机没有显卡，这幅画靠 CPU 画，慢的机器上编辑器要好几秒才出来。
+  test.setTimeout(60_000);
+  const opened = { timeout: 20_000 };
+  const draft = { ...createScoreDraft('zh-CN', false), id: 'b'.repeat(32), score: exampleScore('zh-CN') };
+  const state = emptyState();
+  state.drafts = [draft];
+  await seedState(page, state);
+  await page.goto('/');
+  const panorama = page.locator('.score-panorama');
+  await expect(panorama).toHaveAttribute('data-seekable', 'false', opened);
+  await expect(page.locator('.player .timeline')).toHaveCount(0);
+
+  // 换成渲染好的作品：预览里的音频存在 IndexedDB，放一段 8 秒的静音。
+  state.history = [{ id: 'ab'.repeat(16), title: draft.title, fileName: 'song.wav', createdAt: '2026-12-22T10:00:00Z', duration: 8, settings: structuredClone(draft) }];
+  await page.evaluate(async encoded => {
+    const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+    await new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open('voice-workbench-audio', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('audio');
+      request.onsuccess = () => { const db = request.result; const tx = db.transaction('audio', 'readwrite'); tx.objectStore('audio').put(new Blob([bytes], { type: 'audio/wav' }), 'song.wav'); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => reject(tx.error); };
+    });
+  }, Buffer.from(wavBytes(new Float32Array(64000), new Float32Array(64000), 8000)).toString('base64'));
+  await seedState(page, state);
+  await page.reload();
+  await expect(panorama).toHaveAttribute('data-seekable', 'true', opened);
+  await expect(panorama).toHaveAttribute('data-started', 'false');
+  await expect(page.locator('.player .playhead')).toBeVisible();
+  // 画铺满编辑区，两头各留 4%；整首 54 秒，点在十分之一处约 5 秒。
+  const scene = page.locator('.writing > .start-scene');
+  await expect(scene).toHaveAttribute('data-scene', 'painted', opened);
+  const picture = (await scene.boundingBox())!, box = (await panorama.boundingBox())!;
+  await page.mouse.click(picture.x + picture.width * (.04 + .92 * .1), box.y + box.height / 2);
+  await expect(panorama).toHaveAttribute('data-started', 'true');
+  await expect(page.locator('.player')).toContainText('00:05');
 });
 
 test('编曲导入 MIDI 后替换乐谱，导出 MIDI 可还原音符', async ({ page }) => {

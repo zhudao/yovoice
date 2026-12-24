@@ -61,6 +61,7 @@ test('安装包缺少 AI 助手运行时：助手面板禁用并说明原因，�
   await page.getByRole('button', { name: 'Ollama', exact: true }).click();
   await page.getByRole('textbox', { name: '当前模型' }).fill('qwen3');
   await page.getByRole('button', { name: '添加服务', exact: true }).click();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-new').click();
   await page.getByRole('menuitem', { name: '编曲生成', exact: true }).click();
   // 编辑器里不再有单独的 AI 写作栏，AI 统一走助手；助手面板说明原因，输入不可用。
@@ -68,8 +69,8 @@ test('安装包缺少 AI 助手运行时：助手面板禁用并说明原因，�
   await page.keyboard.press('ControlOrMeta+j');
   await expect(page.getByTestId('assistant-panel')).toContainText('当前安装包未包含 AI 助手运行时');
   await expect(page.getByTestId('assistant-panel').getByRole('textbox')).toHaveCount(0);
-  // 其他功能不受影响：乐谱导入仍可用（导出按钮本来就因空乐谱禁用）。
-  await expect(page.getByRole('button', { name: '导入', exact: true })).toBeEnabled();
+  // 其他功能不受影响：乐谱导入仍可用。
+  await expect(page.getByRole('button', { name: '导入 MIDI 或乐谱', exact: true })).toBeEnabled();
 });
 
 test('OrcaRouter 一键连接：未配置时通过设置 AI 统一配置，设置页授权后切到新服务', async ({ page }) => {

@@ -37,7 +37,8 @@ test('改快捷键：系统保留键被拒绝，冲突时可替换对方，新�
   await expect.poll(() => saved(page)).toEqual({ bindings: { 'global.sidebar': 'mod+J', 'global.assistant': '' } });
   await expect(page.getByTestId('hotkey-global.assistant')).toContainText('未设置');
 
-  // 新按键切换侧栏，旧按键不再起作用，Ocho 的快捷键已清除。
+  // 新按键切换侧栏，旧按键不再起作用，Ocho 的快捷键已清除。设置页不显示侧栏，回到工作区再试。
+  await page.getByTestId('settings-back').click();
   await page.keyboard.press('ControlOrMeta+b');
   await expect(page.getByTestId('sidebar')).toBeVisible();
   await page.keyboard.press('ControlOrMeta+j');
@@ -46,6 +47,7 @@ test('改快捷键：系统保留键被拒绝，冲突时可替换对方，新�
   await page.keyboard.press('ControlOrMeta+j');
   await expect(page.getByTestId('sidebar')).toBeVisible();
 
+  await page.getByTestId('nav-settings').click();
   // 恢复默认；全局命令必须带修饰键；录制时按 ⌫ 清除。
   await row.getByRole('button', { name: '恢复默认' }).click();
   await expect.poll(() => saved(page)).toEqual({ bindings: { 'global.assistant': '' } });
@@ -68,6 +70,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await page.getByRole('switch', { name: '启用快捷键' }).click();
   await expect.poll(() => saved(page)).toEqual({ disabled: true });
   await expect(page.getByText('快捷键已停用。')).toBeVisible();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
   await page.keyboard.press('ControlOrMeta+Comma');
   await expect(settingsHeading(page)).toBeHidden();
@@ -78,6 +81,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await page.getByRole('switch', { name: '启用快捷键' }).click();
   await page.getByRole('switch', { name: '启用「全局」的快捷键' }).click();
   await expect.poll(() => saved(page)).toEqual({ off: ['global'] });
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
   await page.keyboard.press('ControlOrMeta+Comma');
   await expect(settingsHeading(page)).toBeHidden();
@@ -85,6 +89,7 @@ test('总开关与功能区开关停用快捷键，设置保留，重新打开�
   await page.getByTestId('nav-settings').click();
   await page.getByRole('switch', { name: '启用「全局」的快捷键' }).click();
   await expect.poll(() => saved(page)).toBeNull();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
   await page.keyboard.press('ControlOrMeta+Comma');
   await expect(settingsHeading(page)).toBeVisible();
@@ -149,6 +154,7 @@ test('录制中点了别处或按 Tab 就结束录制：切到别的页面后打
   await expect(row.getByText('请按下新的组合键')).toHaveCount(0);
 
   await edit.click();
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-text').click();
   const script = page.getByRole('textbox', { name: '正文', exact: true });
   await script.click();
@@ -215,6 +221,8 @@ test('macOS 上 ⌥ 加字母在输入框里是打字符，不触发快捷键；
 // 快捷键之间、快捷键与弹窗 / 菜单 / 输入法之间不互相抢键：同一次按键只做一件事，按键归焦点所在的地方。
 
 const pickerTitle = '选择参考音频';
+// 模型和推理引擎都已就绪：按生成时只差参考音频，直接打开声音选择。
+const ready = { models: [{ id: 'index-2.5-q8', path: 'index-2.5-q8', managed: true }], runtimePath: 'runtime', runtimeBackend: 'cpu', runtimeVersion: 'v9.0.0' };
 
 async function configureAI(page: Page) {
   await page.getByTestId('nav-settings').click();
@@ -226,8 +234,10 @@ async function configureAI(page: Page) {
 }
 
 test('Ocho 输入框里按 ⌘↩ / Ctrl+Enter 只发送消息，不会同时开始生成；正文里按照常生成', async ({ page }) => {
+  await seedState(page, Object.assign(emptyState(), ready));
   await page.goto('/');
   await configureAI(page);
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-new').click();
   await page.getByRole('menuitem', { name: '语音生成', exact: true }).click();
   const script = page.getByRole('textbox', { name: '正文', exact: true });
@@ -247,7 +257,7 @@ test('Ocho 输入框里按 ⌘↩ / Ctrl+Enter 只发送消息，不会同时开
 });
 
 test('时间线作品：弹窗里的空格与 ⌘↩ / Ctrl+Enter 不穿透到时间线和生成，空格按下的是聚焦的按钮', async ({ page }) => {
-  const state = emptyState();
+  const state = Object.assign(emptyState(), ready);
   const draft = state.drafts[0];
   draft.text = '银行需要核对资料。';
   state.history = [{ id: '1'.repeat(32), title: '片段 A', fileName: 'timeline.wav', createdAt: '2026-09-27T10:00:00Z', duration: 2, settings: draft }];
@@ -359,6 +369,7 @@ test('切到别的页面后，撤销快捷键不会改动隐藏在后台的转�
   await page.getByTestId('nav-settings').click();
   await page.getByRole('tab', { name: 'AI 服务' }).click();
   await page.keyboard.press('ControlOrMeta+z');
+  await page.getByTestId('settings-back').click();
   await page.getByTestId('nav-transcribe').click();
   await expect(first).toHaveValue('改过的第一行');
   // 回到转写页后撤销照常生效。

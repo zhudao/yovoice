@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Управление моделями…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Для генерации скачайте модель"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Для рендеринга скачайте звуковой банк"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Для генерации установите движок инференса"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Для генерации обновите движок инференса"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Нужна версия {version} или новее"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Установить"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Макс. длина генерации"
   },
@@ -790,9 +808,6 @@
   },
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "Папка данных приложения / модели"
-  },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "Диагностика"
   },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "Загрузка не завершена"
@@ -1553,6 +1568,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Добавить реплику"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Начните с первой реплики"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Можно также импортировать книгу и разбить её на главы и роли или импортировать субтитры с их временем."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Написать первую реплику"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Свой голос"
   },
@@ -1904,6 +1928,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Не сгенерировано"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Сгенерировано"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Требует обновления"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Этой модели нужен движок инференса {version} или новее. Обновите движок в настройках."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Для генерации музыки нужен движок инференса {version} или новее."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Обновить движок"
   },
@@ -2123,11 +2147,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Ударная установка"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Длительность {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Из нот — в музыку"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Запишите каждую партию нотами по тактам и долям, затем отрендерьте общий микс со стемами. Импортируйте MIDI или партитуру от агента либо начните с примера."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Импортируйте MIDI или партитуру, выберите инструмент для каждой партии и получите микс и отдельные дорожки. Можно также посмотреть пример или попросить Ocho написать."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Попросить Ocho"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Использовать пример"
@@ -2177,9 +2204,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "Звуковой банк"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Для рендеринга нужен звуковой банк ({size})."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Темп (BPM)"
   },
@@ -2228,8 +2252,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Как найдено"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Найдено по нотам. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Настроить"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "в одном темпе"
@@ -2411,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "Используется для загрузки моделей и среды выполнения, а также для ИИ-сервисов."
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "Параметры"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "Добавлен"
   },
@@ -2456,6 +2477,12 @@
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "исполн."
   },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "«{text}»"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "исполн."
+  },
   "@yovoice.library.duration": {
     "defaultMessage": "длительность"
   },
@@ -2479,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "Роль: {name}"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "Диагностика"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "Приложите их, сообщая о проблеме."
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "Поиск по названию, точности или назначению"
@@ -2790,7 +2811,7 @@
     "defaultMessage": "Папка данных отсутствует или недоступна: {path}. Если она на внешнем диске, подключите его снова; если папка удалена, закройте и снова откройте yovoice, чтобы выбрать, как продолжить."
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "Диск заполнен, поэтому изменение не сохранено. Освободите место на диске или в разделе «Настройки › Общие › Хранилище» очистите остаточные файлы либо перенесите папку данных на более ёмкий диск, затем повторите."
+    "defaultMessage": "Диск заполнен, поэтому изменение не сохранено. Освободите место на диске или в разделе «Настройки › Хранилище» очистите остаточные файлы либо перенесите папку данных на более ёмкий диск, затем повторите."
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "Папка данных перемещена. Полностью закройте и снова откройте yovoice, чтобы продолжить."
@@ -2848,9 +2869,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Сейчас играет · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Открыть {name} в «Сейчас играет»"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Закрыть «Сейчас играет»"
@@ -3311,6 +3329,9 @@
   "@yovoice.melody.listen": {
     "defaultMessage": "Прослушать"
   },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Звук прослушивания"
+  },
   "@yovoice.melody.listening": {
     "defaultMessage": "Готовим прослушивание…"
   },
@@ -3458,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Журнал"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "Открыть журнал"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "Приложение"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "Генерация"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "Подключения"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "Данные"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "О программе"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "Занято"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "Кэш"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "Перед распознаванием"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "Ограничения файлов"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "Разбивка на строки"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "Время"
@@ -4073,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho видит, что вы редактируете, и спрашивает перед удалением, загрузкой или сменой настроек."
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "Поведение"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Подсказки по ходу работы"
   },
@@ -4215,7 +4260,7 @@
     "defaultMessage": "Расшифровка"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "Лимиты файлов и разбиение субтитров на строки. Настройки строк применяются к новым и ещё не отредактированным расшифровкам."
+    "defaultMessage": "Действует для новых и ещё не отредактированных расшифровок."
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "Макс. размер файла (МБ)"
@@ -4473,10 +4518,10 @@
     "defaultMessage": "Речь не распознана. Убедитесь, что в записи есть отчётливый голос"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "Аудио- или видеофайл должен быть меньше {size}. Лимит можно изменить в «Настройки › Общие › Расшифровка»."
+    "defaultMessage": "Аудио- или видеофайл должен быть меньше {size}. Лимит можно изменить в «Настройки › Расшифровка»."
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "Аудио или видео должно быть не длиннее {minutes} мин. Лимит можно изменить в «Настройки › Общие › Расшифровка»."
+    "defaultMessage": "Аудио или видео должно быть не длиннее {minutes} мин. Лимит можно изменить в «Настройки › Расшифровка»."
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "Эта расшифровка удалена или её файл субтитров отсутствует"
@@ -5069,9 +5114,6 @@
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Поёт новый текст на исходную мелодию голосом из образца · китайский и английский · лицензия с указанием авторства и условия Stability AI Community License"
   },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Определено на слух по исходной песне. Если такты звучат неверно, попробуйте темп вдвое медленнее или быстрее, затем сдвигайте тактовую черту, пока первая доля не встанет на сильную. Настройка заново читает исходную расшифровку и заменяет правки нот; «Отменить» возвращает их."
-  },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Чтобы доли и такты определялись точнее, скачайте Beat This! в разделе «Модели» в настройках. Дальше она используется автоматически."
   },
@@ -5569,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "Оформление"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "Тема"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "Сразу меняет цвета всего рабочего пространства. Заставка сохраняет фирменные цвета."
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "Как в системе"

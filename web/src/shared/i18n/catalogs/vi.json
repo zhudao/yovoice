@@ -212,6 +212,24 @@
   "@yovoice.create.manageModels": {
     "defaultMessage": "Quản lý mô hình…"
   },
+  "@yovoice.create.needModel": {
+    "defaultMessage": "Tải mô hình để tạo"
+  },
+  "@yovoice.create.needSoundFont": {
+    "defaultMessage": "Tải SoundFont để kết xuất"
+  },
+  "@yovoice.create.needEngine": {
+    "defaultMessage": "Cài công cụ suy luận để tạo"
+  },
+  "@yovoice.create.needEngineUpdate": {
+    "defaultMessage": "Cập nhật công cụ suy luận để tạo"
+  },
+  "@yovoice.create.needVersion": {
+    "defaultMessage": "Cần {version} trở lên"
+  },
+  "@yovoice.create.installEngine": {
+    "defaultMessage": "Cài đặt"
+  },
   "@yovoice.create.maxTokens": {
     "defaultMessage": "Độ dài tạo tối đa"
   },
@@ -790,9 +808,6 @@
   },
   "@yovoice.settings.defaultDirectory": {
     "defaultMessage": "Thư mục dữ liệu ứng dụng / models"
-  },
-  "@yovoice.settings.diagnostics": {
-    "defaultMessage": "Chẩn đoán"
   },
   "@yovoice.settings.download.failed": {
     "defaultMessage": "Tải xuống chưa hoàn tất"
@@ -1553,6 +1568,15 @@
   "@yovoice.subtitle.addCue": {
     "defaultMessage": "Thêm dòng"
   },
+  "@yovoice.subtitle.startTitle": {
+    "defaultMessage": "Bắt đầu từ câu thoại đầu tiên"
+  },
+  "@yovoice.subtitle.startHint": {
+    "defaultMessage": "Bạn cũng có thể nhập sách rồi chia chương và vai, hoặc nhập phụ đề và giữ nguyên thời gian."
+  },
+  "@yovoice.subtitle.firstCue": {
+    "defaultMessage": "Viết câu đầu tiên"
+  },
   "@yovoice.subtitle.customSettings": {
     "defaultMessage": "Giọng tùy chỉnh"
   },
@@ -1904,6 +1928,9 @@
   "@yovoice.timeline.missingCue": {
     "defaultMessage": "Chưa tạo"
   },
+  "@yovoice.timeline.readyCue": {
+    "defaultMessage": "Đã tạo"
+  },
   "@yovoice.timeline.staleCue": {
     "defaultMessage": "Cần cập nhật"
   },
@@ -2084,9 +2111,6 @@
   "@yovoice.error.engineUpgradeRequired": {
     "defaultMessage": "Mô hình này cần công cụ suy luận {version} trở lên. Hãy cập nhật công cụ trong Cài đặt."
   },
-  "@yovoice.music.engineRequired": {
-    "defaultMessage": "Tạo nhạc cần công cụ suy luận {version} trở lên."
-  },
   "@yovoice.music.updateEngine": {
     "defaultMessage": "Cập nhật công cụ"
   },
@@ -2123,11 +2147,14 @@
   "@yovoice.score.drumKit": {
     "defaultMessage": "Bộ trống"
   },
-  "@yovoice.score.duration": {
-    "defaultMessage": "Độ dài {time}"
+  "@yovoice.score.startTitle": {
+    "defaultMessage": "Biến nốt nhạc thành bản phối"
   },
-  "@yovoice.score.empty": {
-    "defaultMessage": "Viết từng bè dưới dạng nốt theo ô nhịp và phách, rồi kết xuất thành bản phối kèm các rãnh riêng. Nhập MIDI hoặc bản nhạc do Agent viết, hoặc bắt đầu từ ví dụ."
+  "@yovoice.score.startHint": {
+    "defaultMessage": "Nhập tệp MIDI hoặc bản nhạc, chọn nhạc cụ cho từng bè rồi kết xuất bản phối và các track riêng. Bạn cũng có thể xem ví dụ hoặc nhờ Ocho viết."
+  },
+  "@yovoice.score.askAssistant": {
+    "defaultMessage": "Nhờ Ocho viết"
   },
   "@yovoice.score.example": {
     "defaultMessage": "Dùng ví dụ"
@@ -2177,9 +2204,6 @@
   "@yovoice.score.soundFont": {
     "defaultMessage": "SoundFont"
   },
-  "@yovoice.score.soundFontRequired": {
-    "defaultMessage": "Cần SoundFont ({size}) để kết xuất."
-  },
   "@yovoice.score.tempo": {
     "defaultMessage": "Nhịp độ (BPM)"
   },
@@ -2228,8 +2252,8 @@
   "@yovoice.score.timingShiftNone": {
     "defaultMessage": "Như đã nhận diện"
   },
-  "@yovoice.score.timingHint": {
-    "defaultMessage": "Được tìm từ các nốt. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
+  "@yovoice.score.timingAdjust": {
+    "defaultMessage": "Điều chỉnh"
   },
   "@yovoice.score.timingFixed": {
     "defaultMessage": "xếp theo một tempo"
@@ -2411,9 +2435,6 @@
   "@yovoice.settings.proxyHint": {
     "defaultMessage": "Dùng khi tải mô hình, môi trường chạy và cho dịch vụ AI."
   },
-  "@yovoice.settings.preferences": {
-    "defaultMessage": "Tùy chọn"
-  },
   "@yovoice.ai.added": {
     "defaultMessage": "Đã thêm"
   },
@@ -2456,6 +2477,12 @@
   "@yovoice.library.performanceUnit": {
     "defaultMessage": "cách thể hiện"
   },
+  "@yovoice.library.excerpt": {
+    "defaultMessage": "“{text}”"
+  },
+  "@yovoice.library.performanceUnitOne": {
+    "defaultMessage": "cách thể hiện"
+  },
   "@yovoice.library.duration": {
     "defaultMessage": "độ dài"
   },
@@ -2479,12 +2506,6 @@
   },
   "@yovoice.score.roleOf": {
     "defaultMessage": "Vai trò cho {name}"
-  },
-  "@yovoice.settings.diagnosticsGroup": {
-    "defaultMessage": "Chẩn đoán"
-  },
-  "@yovoice.settings.diagnosticsHint": {
-    "defaultMessage": "Đính kèm khi báo lỗi."
   },
   "@yovoice.settings.searchModels": {
     "defaultMessage": "Tìm theo tên, độ chính xác hoặc mục đích"
@@ -2790,7 +2811,7 @@
     "defaultMessage": "Thư mục dữ liệu bị thiếu hoặc không khả dụng: {path}. Nếu thư mục nằm trên ổ ngoài, hãy kết nối lại; nếu thư mục đã bị xóa, hãy thoát và mở lại yovoice để chọn cách tiếp tục."
   },
   "@yovoice.error.diskFull": {
-    "defaultMessage": "Ổ đĩa đã đầy nên không thể lưu thay đổi. Hãy giải phóng dung lượng, hoặc vào Cài đặt › Chung › Lưu trữ để dọn tệp thừa hay chuyển thư mục dữ liệu sang ổ lớn hơn, rồi thử lại."
+    "defaultMessage": "Ổ đĩa đã đầy nên không thể lưu thay đổi. Hãy giải phóng dung lượng, hoặc vào Cài đặt › Lưu trữ để dọn tệp thừa hay chuyển thư mục dữ liệu sang ổ lớn hơn, rồi thử lại."
   },
   "@yovoice.error.storageRestartRequired": {
     "defaultMessage": "Thư mục dữ liệu đã được di chuyển. Vui lòng thoát hẳn và mở lại yovoice trước khi tiếp tục."
@@ -2848,9 +2869,6 @@
   },
   "@yovoice.music.nowPlayingTitle": {
     "defaultMessage": "Đang phát · {title}"
-  },
-  "@yovoice.music.openNowPlaying": {
-    "defaultMessage": "Mở {name} trong Đang phát"
   },
   "@yovoice.music.closeNowPlaying": {
     "defaultMessage": "Đóng Đang phát"
@@ -3311,6 +3329,9 @@
   "@yovoice.melody.listen": {
     "defaultMessage": "Nghe thử"
   },
+  "@yovoice.melody.timbre": {
+    "defaultMessage": "Âm sắc nghe thử"
+  },
   "@yovoice.melody.listening": {
     "defaultMessage": "Đang tạo bản nghe thử…"
   },
@@ -3458,8 +3479,35 @@
   "@yovoice.settings.tabLogs": {
     "defaultMessage": "Nhật ký"
   },
-  "@yovoice.settings.viewLogs": {
-    "defaultMessage": "Xem nhật ký"
+  "@yovoice.settings.groupApp": {
+    "defaultMessage": "Ứng dụng"
+  },
+  "@yovoice.settings.groupCreate": {
+    "defaultMessage": "Tạo và nhận dạng"
+  },
+  "@yovoice.settings.groupConnect": {
+    "defaultMessage": "Kết nối"
+  },
+  "@yovoice.settings.groupData": {
+    "defaultMessage": "Dữ liệu"
+  },
+  "@yovoice.settings.tabAbout": {
+    "defaultMessage": "Giới thiệu"
+  },
+  "@yovoice.settings.storageUsed": {
+    "defaultMessage": "Dung lượng đã dùng"
+  },
+  "@yovoice.settings.storageCache": {
+    "defaultMessage": "Bộ nhớ đệm"
+  },
+  "@yovoice.settings.transcribePrepare": {
+    "defaultMessage": "Trước khi nhận dạng"
+  },
+  "@yovoice.settings.transcribeLimits": {
+    "defaultMessage": "Giới hạn tệp"
+  },
+  "@yovoice.settings.transcribeLines": {
+    "defaultMessage": "Ngắt dòng"
   },
   "@yovoice.logs.time": {
     "defaultMessage": "Thời gian"
@@ -4073,9 +4121,6 @@
   "@yovoice.settings.assistantIntro": {
     "defaultMessage": "Ocho thấy nội dung bạn đang sửa và hỏi trước khi xóa, tải về hay đổi cài đặt."
   },
-  "@yovoice.settings.assistantBehavior": {
-    "defaultMessage": "Hành vi"
-  },
   "@yovoice.settings.assistantNudges": {
     "defaultMessage": "Gợi ý chủ động"
   },
@@ -4215,7 +4260,7 @@
     "defaultMessage": "Chép lời"
   },
   "@yovoice.settings.transcribeHint": {
-    "defaultMessage": "Giới hạn tệp và cách chia phụ đề thành dòng. Cài đặt dòng áp dụng cho bản chép lời mới và những bản chưa chỉnh sửa."
+    "defaultMessage": "Áp dụng cho bản chép lời mới và bản chưa chỉnh sửa."
   },
   "@yovoice.settings.transcribeMaxFile": {
     "defaultMessage": "Kích thước tối đa (MB)"
@@ -4473,10 +4518,10 @@
     "defaultMessage": "Không nhận ra lời nói nào. Hãy kiểm tra âm thanh có giọng nói rõ ràng"
   },
   "@yovoice.error.transcribeTooLarge": {
-    "defaultMessage": "Tệp âm thanh hoặc video phải nhỏ hơn {size}. Bạn có thể đổi giới hạn trong Cài đặt › Chung › Chép lời."
+    "defaultMessage": "Tệp âm thanh hoặc video phải nhỏ hơn {size}. Bạn có thể đổi giới hạn trong Cài đặt › Chép lời."
   },
   "@yovoice.error.transcribeDuration": {
-    "defaultMessage": "Âm thanh hoặc video phải dài tối đa {minutes} phút. Bạn có thể đổi giới hạn trong Cài đặt › Chung › Chép lời."
+    "defaultMessage": "Âm thanh hoặc video phải dài tối đa {minutes} phút. Bạn có thể đổi giới hạn trong Cài đặt › Chép lời."
   },
   "@yovoice.error.transcriptMissing": {
     "defaultMessage": "Bản chép lời này đã bị xóa hoặc thiếu tệp phụ đề"
@@ -5069,9 +5114,6 @@
   "@yovoice.settings.modelDesc.yingmusic": {
     "defaultMessage": "Hát lời mới theo giai điệu gốc bằng giọng tham chiếu · tiếng Trung và tiếng Anh · giấy phép ghi công, kèm điều khoản Stability AI Community License"
   },
-  "@yovoice.score.timingHeardHint": {
-    "defaultMessage": "Được nghe ra từ bài hát gốc. Nếu ô nhịp nghe không đúng, hãy thử giảm nửa hoặc gấp đôi tempo, rồi dời vạch nhịp cho đến khi phách một rơi vào phách mạnh. Khi chỉnh, bản chép gốc được đọc lại và thay thế các chỉnh sửa nốt; Hoàn tác sẽ lấy lại."
-  },
   "@yovoice.midi.beatHint": {
     "defaultMessage": "Muốn phách và ô nhịp chính xác hơn, hãy tải Beat This! trong phần Mô hình ở Cài đặt. Sau đó mô hình sẽ được dùng tự động."
   },
@@ -5569,12 +5611,6 @@
   },
   "@yovoice.settings.appearance": {
     "defaultMessage": "Giao diện"
-  },
-  "@yovoice.settings.theme": {
-    "defaultMessage": "Chủ đề"
-  },
-  "@yovoice.settings.themeHint": {
-    "defaultMessage": "Đổi ngay màu sắc của toàn bộ không gian làm việc. Hoạt ảnh mở đầu vẫn giữ màu thương hiệu."
   },
   "@yovoice.settings.themeSystem": {
     "defaultMessage": "Theo hệ thống"
